@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Garbage Reporting System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+
+    <a class="navbar-brand" href="/">🚮 Garbage System</a>
+
+    <div>
+      <a href="/" class="btn btn-outline-light btn-sm">Home</a>
+      <a href="/report" class="btn btn-outline-light btn-sm">Report</a>
+
+      {% if session.get('logged_in') %}
+          <a href="/admin" class="btn btn-outline-light btn-sm">Admin</a>
+          <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+      {% else %}
+          <a href="/login" class="btn btn-outline-light btn-sm">Login</a>
+      {% endif %}
+
+    </div>
+
+  </div>
+</nav>
+
+<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
+
+    <div class="text-center">
+
+        <h1 class="mb-4">🚮 Garbage Reporting System</h1>
+
+        <p class="mb-4 text-muted">
+            Help keep your city clean by reporting garbage in your area.
+        </p>
+
+        <a href="/report" class="btn btn-success btn-lg">
+            Report Garbage
+        </a>
+
+        <br><br>
+
+        <a href="/login" class="btn btn-outline-dark">
+            Admin Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

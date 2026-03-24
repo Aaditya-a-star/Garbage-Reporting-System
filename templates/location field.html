@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Report Garbage</title>
+</head>
+
+<body>
+
+<h2>Report Garbage</h2>
+
+<form action="/submit" method="POST" enctype="multipart/form-data">
+
+<label>Description</label><br>
+<textarea name="description"></textarea>
+
+<br><br>
+
+<label>Upload Image</label><br>
+<input type="file" name="image">
+
+<br><br>
+
+<label>Location</label><br>
+<input type="text" name="latitude" id="lat" placeholder="Latitude">
+<input type="text" name="longitude" id="lon" placeholder="Longitude">
+
+<br><br>
+
+<button type="button" onclick="getLocation()">Get Current Location</button>
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+function getLocation() {
+
+if (navigator.geolocation) {
+
+navigator.geolocation.getCurrentPosition(function(position) {
+
+document.getElementById("lat").value = position.coords.latitude;
+document.getElementById("lon").value = position.coords.longitude;
+
+});
+
+} else {
+
+alert("Geolocation not supported");
+
+}
+
+}
+</script>
+
+</body>
+
+</html>
